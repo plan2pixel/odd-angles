@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2c2350" />
+    <title>Odd Angles</title>
+    <meta name="description" content="Turn a little paper world until paths that only look joined line up, then walk across them to light the lamp." />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="cv" aria-label="The paper world. Drag sideways to turn it, tap a tile to walk there."></canvas>
+
+    <section id="start" class="layer start">
+      <div class="title-card">
+        <p class="kicker">A perspective puzzle</p>
+        <h1>Odd<br />Angles</h1>
+        <p class="sub">Paths that <em>look</em> joined <em>are</em> joined. Turn the paper world until the walkways line up, then help the lamplighter across.</p>
+        <button type="button" id="btn-play" class="btn primary">Light the lamps <small id="play-note"></small></button>
+        <button type="button" id="btn-album" class="btn">Postcards</button>
+      </div>
+    </section>
+
+    <header id="hud" class="hud" hidden>
+      <button type="button" id="btn-map" class="icon" aria-label="Postcards">✉</button>
+      <div class="title"><p id="h-name" class="h-name"></p><p id="h-sub" class="h-sub"></p></div>
+      <button type="button" class="icon mute" aria-label="Sound on">🔊</button>
+      <button type="button" id="btn-pause" class="icon" aria-label="Pause">❚❚</button>
+    </header>
+    <footer id="dock" class="dock" hidden>
+      <button type="button" id="btn-left" class="round" aria-label="Turn left">⟲</button>
+      <div class="meter"><p><b id="c-turns">0</b> turns</p><p class="par">best <b id="c-par">0</b></p></div>
+      <button type="button" id="btn-right" class="round" aria-label="Turn right">⟳</button>
+    </footer>
+    <p id="toast" class="toast" role="status"></p>
+    <p id="coach" class="coach" hidden>Drag sideways to turn the world · tap a tile to walk</p>
+
+    <div id="pause" class="overlay" hidden>
+      <div class="panel">
+        <h2>Paused</h2>
+        <p id="p-line" class="sub"></p>
+        <button type="button" id="btn-resume" class="btn primary">Carry on</button>
+        <button type="button" id="btn-reset" class="btn">Start this place again</button>
+        <button type="button" id="btn-quit" class="btn ghost">Postcards</button>
+      </div>
+    </div>
+
+    <div id="win" class="overlay win" hidden>
+      <div class="postcard">
+        <div class="pc-pic"><img id="pc-img" alt="" /><p id="pc-greet" class="pc-greet"></p></div>
+        <div class="pc-back">
+          <span class="stamp"><b id="pc-num">1</b><small>Odd Angles</small></span>
+          <p class="pc-to">Lamp lit!</p>
+          <p id="pc-stars" class="pc-stars"></p>
+          <p id="pc-line" class="pc-line"></p>
+          <div class="pc-row">
+            <button type="button" id="btn-next" class="btn primary">Next place ▶</button>
+            <button type="button" id="btn-again" class="btn">Play again</button>
+            <button type="button" id="btn-cards" class="btn ghost">Postcards</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="album" class="layer album" hidden>
+      <header class="album-head"><button type="button" id="btn-album-back" class="icon" aria-label="Back">←</button><h2>Postcards</h2><p id="album-stars"></p></header>
+      <div id="album-grid" class="album-grid"></div>
+    </section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
